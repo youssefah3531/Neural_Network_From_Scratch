@@ -1,6 +1,39 @@
 import numpy as np
 import pandas as pd
 import matplotlib as plt
+import tensorflow as tf
+from sklearn.model_selection import train_test_split
+#########################Adham Part###########################
+mnist = tf.keras.datasets.mnist
+
+(X_train, y_train), (X_test, y_test) = mnist.load_data()
+
+
+train_mask = (y_train == 0) | (y_train == 1)
+X_train = X_train[train_mask]
+y_train = y_train[train_mask]
+
+test_mask = (y_test == 0) | (y_test == 1)
+X_test = X_test[test_mask]
+y_test = y_test[test_mask]
+
+
+X_train = X_train / 255.0
+X_test = X_test / 255.0
+
+# Flattening
+X_train = X_train.reshape(X_train.shape[0], 784)
+X_test = X_test.reshape(X_test.shape[0], 784)
+
+
+X_train, X_val, y_train, y_val = train_test_split(
+    X_train, y_train,
+    test_size=0.2,
+    random_state=42,
+    stratify=y_train
+)
+
+#########################Youssef Part###########################
 def sigmoid(z):
     g_z=1/(1+np.exp(-z))
     return g_z
