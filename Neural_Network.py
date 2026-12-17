@@ -38,13 +38,13 @@ def user_selection(x):
     for i in range(hidden_layer_no):
         n_prev = len(a_prev)
         n_current = units[i]
-        W = np.zeros((n_prev, n_current))
-        b = np.zeros(n_current)
+        W = np.random.randn(n_prev, n_current)
+        b = np.random.randn(n_current)
         weights.append(W)
         biases.append(b)
         a_prev = my_dense(a_prev, W, b, activations[i])
-    W_out = np.zeros((len(a_prev), 1))
-    b_out = np.zeros(1)
+    W_out = np.random.randn(len(a_prev), 1)
+    b_out = np.random.randn(1)
     weights.append(W_out)
     biases.append(b_out)
     output = my_dense(a_prev, W_out, b_out, "sigmoid")
