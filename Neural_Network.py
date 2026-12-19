@@ -1,4 +1,3 @@
-
 import numpy as np
 import tensorflow as tf
 from sklearn.model_selection import train_test_split
@@ -9,8 +8,6 @@ from sklearn.model_selection import train_test_split
 mnist = tf.keras.datasets.mnist
 
 (X_train, y_train), (X_test, y_test) = mnist.load_data()
-
-# Select only digits 0 and 1
 train_mask = (y_train == 0) | (y_train == 1)
 X_train = X_train[train_mask]
 y_train = y_train[train_mask]
@@ -39,128 +36,64 @@ X_train, X_val, y_train, y_val = train_test_split(
 
 
 ######################### Youssef Part ###########################
-
 def sigmoid(z):
     return 1 / (1 + np.exp(-z))
-
-
 def relu(z):
     return np.maximum(0, z)
-
-
 def my_dense(a_in, W, b, activation):
-
     z = np.dot(a_in, W) + b
-
     if activation == "sigmoid":
         a_out = sigmoid(z)
-
     elif activation == "relu":
         a_out = relu(z)
-
     return a_out, z
-
-
 def user_selection(input_size=784):
-
     hidden_layer_no = int(input("Enter the number of hidden layers: "))
-
     units = []
     activations = []
-
-    # User chooses network architecture
     for i in range(hidden_layer_no):
-
         n = int(input(f"Enter number of neurons in layer {i+1}: "))
-
-        activation_choice = int(input(
-            f"Choose activation for layer {i+1}:\n"
-            "1- sigmoid\n"
-            "2- relu\n"
-        ))
-
+        activation_choice = int(input(f"Choose activation for layer {i+1}:\n""1- sigmoid\n""2- relu\n"))
         if activation_choice == 1:
             activation = "sigmoid"
-
         elif activation_choice == 2:
             activation = "relu"
-
         else:
             print("Wrong selection")
             return None
-
         units.append(n)
         activations.append(activation)
-
     weights = []
     biases = []
-
     n_prev = input_size
-
-    # Initialize hidden layers
     for i in range(hidden_layer_no):
-
         n_current = units[i]
-
         if activations[i] == "relu":
-            # He Initialization
             W = np.random.randn(n_prev, n_current) * np.sqrt(2 / n_prev)
-
         elif activations[i] == "sigmoid":
-            # Xavier Initialization
             W = np.random.randn(n_prev, n_current) * np.sqrt(1 / n_prev)
-
         b = np.zeros(n_current)
-
         weights.append(W)
         biases.append(b)
-
         n_prev = n_current
-
-    # Output layer (Sigmoid + Xavier Initialization)
     W_out = np.random.randn(n_prev, 1) * np.sqrt(1 / n_prev)
     b_out = np.zeros(1)
-
     weights.append(W_out)
     biases.append(b_out)
-
     return weights, biases, activations
-
-
 def forward_propagation(X, weights, biases, activations):
-
     A = X
-
     all_A = [X]
     all_Z = []
-
-    # Hidden layers
     for i in range(len(weights) - 1):
-
-        A, Z = my_dense(
-            A,
-            weights[i],
-            biases[i],
-            activations[i]
-        )
-
+        A, Z = my_dense(A,weights[i],biases[i],activations[i])
         all_A.append(A)
         all_Z.append(Z)
-
-    # Output layer uses Sigmoid
-    output, Z_out = my_dense(
-        A,
-        weights[-1],
-        biases[-1],
-        "sigmoid"
+    output, Z_out = my_dense(A,weights[-1],biases[-1],"sigmoid"
     )
-
     all_A.append(output)
     all_Z.append(Z_out)
-
     return output, all_A, all_Z
-
-
 ######################### Arwa Part ###########################
 
 def binary_cross_entropy(y_true, y_pred):
