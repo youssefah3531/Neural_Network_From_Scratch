@@ -206,18 +206,17 @@ def backpropagation(y, weights, all_A, all_Z, activations):
     dW = [None] * L
     db = [None] * L
 
-    # Output layer gradient
     dZ = all_A[-1] - y
 
-    # Move backward through all layers
+    
     for l in range(L - 1, -1, -1):
 
-        # Calculate gradients
+        
         dW[l] = np.dot(all_A[l].T, dZ) / m
 
         db[l] = np.sum(dZ, axis=0) / m
 
-        # Calculate gradient for previous layer
+        
         if l > 0:
 
             dA_prev = np.dot(dZ, weights[l].T)
